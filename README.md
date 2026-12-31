@@ -31,4 +31,8 @@ python3 -m http.server 4141 --bind 127.0.0.1 --directory docs
 
 `docs/` 包含完整静态页面、样片、滤镜、道具和按需加载的人像与手势组件。静态部署时保持目录结构。个人使用网页不需要安装技能、提供 API 密钥或注册账号。
 
+网页已包含可直接使用的预览。切换房间、开相机和导入照片不需要等所有原图下载。想在本机打开时，请下载完整仓库并保留 `docs/assets/`，原图和手势组件也从本机读取。
+
+**修改网页**　页面模板在 `src/index.html`，脚本和样式源文件在 `docs/`。改动后在装有 Sharp 的 Node.js 22+ 环境中执行 `node scripts/build-page.cjs` 更新 `docs/index.html`。直接使用发布版无需构建。
+
 样片中的人物为 AI 生成的虚构成年人。字体、图标、二维码和 MediaPipe 的来源与许可见网页「素材与组件说明」和 [组件说明](docs/assets/vision/LICENSE.txt)。

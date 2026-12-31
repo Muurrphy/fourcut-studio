@@ -219,10 +219,104 @@ function cut(sheet,x,y,w,h,width=w,height=h){
  const c=canvas(Math.round(width),Math.round(height));
  ctx(c).drawImage(sheet,x,y,w,h,0,0,c.width,c.height);return c;
 }
-async function readAsset(img){
- if(!img.complete)await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})});
- if(img.decode)try{await img.decode()}catch(_){}
- return img.naturalWidth>0;
+// The page contains small previews. Photo controls and navigation never wait for
+// external images. Full resolution art upgrades the existing canvases in place.
+const artSheets=new Map();
+let artFrame=0;
+const paintedSheets=new Set();
+function registerSheet(img){
+ const id=img.id;
+ const entry={preview:img,image:null,high:null,subscribers:new Set(),retry:0};
+ artSheets.set(id,entry);
+ const available=()=>{
+  if(!entry.image&&img.naturalWidth)useSheet(id,img);
+ };
+ if(img.complete&&img.naturalWidth)entry.image=img;
+ else{
+  img.addEventListener('load',available,{once:true});
+  img.addEventListener('error',()=>requestSheet(id),{once:true});
+ }
+}
+function useSheet(id,img){
+ const item=artSheets.get(id);
+ item.image=img;
+ if(id==='nightHorizon'&&img!==item.preview){
+  img.alt='';item.preview.hidden=true;item.preview.after(img);
+ }
+ for(const render of item.subscribers)render(img);
+ if(item.subscribers.size||sceneSheets.has(id)){
+  paintedSheets.add(id);
+  if(!artFrame)artFrame=requestAnimationFrame(paintUpgrades);
+ }
+}
+function requestSheet(id){
+ const item=artSheets.get(id);
+ if(!item||item.high||!item.preview.dataset.src||Date.now()<item.retry)return;
+ const hd=item.high=new Image();
+ hd.decoding='async';
+ hd.fetchPriority=roomPortraits[id]?'high':'auto';
+ hd.onload=()=>{hd.onload=hd.onerror=null;useSheet(id,hd)};
+ hd.onerror=()=>{
+  // A slow or unavailable original must never disable a control.
+  hd.onload=hd.onerror=null;item.high=null;item.retry=Date.now()+12000;
+ };
+ hd.src=item.preview.dataset.src;
+}
+// Retain canvas identity: layers already placed on a photo, undo history,
+// imported sample shots and earphones all keep pointing at the same bitmap.
+function cells(length,source,render){
+ const out=[];
+ for(let i=0;i<length;i++){
+  let tile;
+  Object.defineProperty(out,i,{enumerable:true,get(){
+   const id=source(i),sheet=artSheets.get(id);
+   requestSheet(id);
+   if(!tile){
+    tile=sheet.image?render(sheet.image,i):canvas(4,3);
+    sheet.subscribers.add(img=>{
+     const fresh=render(img,i);
+     tile.width=fresh.width;tile.height=fresh.height;
+     ctx(tile).drawImage(fresh,0,0);
+     tile.dispatchEvent(new Event('artupdate'));
+    });
+   }
+   return tile;
+  }});
+ }
+ return out;
+}
+function paintUpgrades(){
+ artFrame=0;
+ if(!ready)return;
+ const changed=new Set(paintedSheets);paintedSheets.clear();
+ const photos=changed.has(isPet(who)?'pets':who);
+ if(photos){
+  delete $('poseList').dataset.group;
+  showPose();
+ }
+ if([...changed].some(k=>k in collections||k.endsWith('front'))){
+  masks=new WeakMap();wiredThumbs.clear();
+  delete $('charmSwatch').dataset.look;
+  reflectDecor();
+  // Redraw just the icons. Replacing the buttons would interrupt an active drag.
+  $('propGrid').querySelectorAll('canvas').forEach((c,i)=>{
+   const b=ctx(c);b.clearRect(0,0,c.width,c.height);
+   b.drawImage(shelfImage(pack,i),0,0,c.width,c.height);
+  });
+ }
+ if([...changed].some(k=>sceneSheets.has(k))){
+  for(const b of $('places').children){
+   const key=b.dataset.scene;
+   if(changed.has(backdrops[key]?.source))drawScenery(ctx(b.firstElementChild),key,0,0,256,192);
+  }
+  for(const b of $('mountList').children){
+   const key=b.dataset.mount,c=b.firstElementChild;
+   if(changed.has(backdrops[key]?.source))mountFill(ctx(c),c.width,c.height,key);
+  }
+ }
+ filmCache=new WeakMap();
+ if(tab==='filters'&&photos)showLooks();
+ updateStrip();draw();
 }
 // Art-directed source rectangles in the 1254-unit prop sheets. Some hair clips,
 // satin ribbons and transparent lenses extend past a mathematical third.
@@ -301,79 +395,77 @@ function trayPiece(a,rect){
    210-w*k/2,210-h*k/2,w*k,h*k);
  return tile;
 }
-// Keep the full sheets in the browser image cache. Only the requested
-// charms need their own pixel canvases (for brush editing and hit tests).
-function lazyTray(sheet,rects,key){
- const pieces=[];let pending=rects.length;
- rects.forEach((rect,i)=>{
-  let piece;
-  Object.defineProperty(pieces,i,{enumerable:true,get(){
-   if(!piece){piece=worn.sprite(key,i)||trayPiece(sheet,rect);pending--;if(!pending)sheet=null}
-   return piece;
-  }});
- });
- return pieces;
-}
+const sceneSheets=new Set();
 function drawScenery(c,key,x,y,w,h){
- const image=backdrops[key];
- if(image.sheet)c.drawImage(image.sheet,...image.crop,x,y,w,h);
- else c.drawImage(image,x,y,w,h);
+ const scene=backdrops[key];
+ if(!scene.source){c.drawImage(scene,x,y,w,h);return}
+ const item=artSheets.get(scene.source);
+ if(c.canvas.width>300)requestSheet(scene.source);
+ const a=item.image;if(!a)return;
+ if(scene.slot==null){c.drawImage(a,x,y,w,h);return}
+ const i=scene.slot,tw=a.naturalWidth/2,th=a.naturalHeight/2;
+ const edge=scene.edge*tw/(scene.sheetWidth/2);
+ c.drawImage(a,tw*(i%2)+edge,th*Math.floor(i/2)+edge,tw-2*edge,th-2*edge,x,y,w,h);
+}
+function guideCell(a,key,i){
+ const pet=isPet(key),cols=(pet||key==='duo'||key==='solo'||roomPortraits[key])?2:1;
+ const w=a.naturalWidth/cols,h=a.naturalHeight/(pet?4:4/cols);
+ const col=pet?Number(key==='dog'):i%cols,row=pet?i:Math.floor(i/cols);
+ const edge=pet?2:3;
+ return cut(a,w*col+edge,h*row+edge,w-2*edge,h-2*edge,pet?640:720,pet?480:540);
+}
+function propCell(a,key,i){
+ const fitted=worn.sprite(key,i,a);
+ if(fitted)return fitted;
+ if(propRects[key])return trayPiece(a,propRects[key][i]);
+ // The hand-tuned cut marks are in full-size atlas coordinates.
+ const sheet=artSheets.get(key).preview,sw=+sheet.dataset.w||a.naturalWidth,sh=+sheet.dataset.h||a.naturalHeight;
+ const sx=a.naturalWidth/sw,sy=a.naturalHeight/sh,n=sw/3;
+ const row=Math.floor(i/3),col=i%3;
+ let x=col*n,y=row*n,x2=x+n,y2=y+n;
+ if(key==='ribbon'){
+  if(i===0)x2=426;if(i===1)x=426;
+  if(row===1)y2=799;if(row===2)y=799;
+ }
+ if(key==='stickers'){if(row===1)y2=818;if(row===2)y=818}
+ if(key==='punk'){
+  if(i===3)x2=415;if(i===4){x=415;x2=835}
+  if(i===5){y=402;x=835}if(i===2)y2=402;
+ }
+ if(key==='hand'&&i===4)y=423;
+ if(key==='wardrobe'){x+=3;x2-=3}
+ if(key==='holiday'&&i===0)x2=425;
+ if(key==='holiday'&&i===1)x=425;
+ if(key==='holiday'&&i===7)y=848;
+ if(key==='varsity'&&i===0)x2=424;
+ if(key==='varsity'&&i===1){x=424;x2=816}
+ if(key==='varsity'&&i===2)x=815;
+ return cut(a,x*sx,y*sy,(x2-x)*sx,(y2-y)*sy,x2-x,y2-y);
 }
 function prepArt(){
+ for(const img of $('sheets').children)registerSheet(img);
+ requestSheet(rooms[roomIndex].sample);
  for(const key in guides){
-  if(isPet(key)){
-   const a=$('pets'),w=a.naturalWidth/2,h=a.naturalHeight/4;
-   samples[key]=Array.from({length:4},(_,i)=>cut(a,(key==='cat'?0:w)+2,h*i+2,w-4,h-4,640,480));continue;
-  }
-  const a=$(key),cols=(key==='duo'||key==='solo'||roomPortraits[key])?2:1,w=a.naturalWidth/cols,h=a.naturalHeight/(4/cols);
-  samples[key]=Array.from({length:4},(_,i)=>cut(a,w*(i%cols)+3,h*Math.floor(i/cols)+3,w-6,h-6,720,540));
+  samples[key]=cells(4,()=>isPet(key)?'pets':key,(a,i)=>guideCell(a,key,i));
  }
  for(const key in collections){
-  const a=$(key),n=a.naturalWidth/3;
-  if(propRects[key]){sprites[key]=lazyTray(a,propRects[key],key);continue}
-  sprites[key]=Array.from({length:9},(_,i)=>{
-   const fitted=worn.sprite(key,i);
-   if(fitted)return fitted;
-   const row=Math.floor(i/3),col=i%3;
-   let x=col*n,y=row*n,x2=x+n,y2=y+n;
-   // Individual cell boundaries keep loose ribbons and the edges of the guitar out of adjacent props.
-   if(key==='ribbon'){
-    if(i===0)x2=426;if(i===1)x=426;
-    if(row===1)y2=799;if(row===2)y=799;
-   }
-   if(key==='stickers'){if(row===1)y2=818;if(row===2)y=818}
-   if(key==='punk'){
-    if(i===3)x2=415;if(i===4){x=415;x2=835}
-    if(i===5){y=402;x=835}if(i===2)y2=402;
-   }
-   if(key==='hand'&&i===4)y=423;
-   if(key==='wardrobe'){x+=3;x2-=3}
-   if(key==='holiday'&&i===0)x2=425;
-   if(key==='holiday'&&i===1)x=425;
-   if(key==='holiday'&&i===7)y=848;
-   if(key==='varsity'&&i===0)x2=424;
-   if(key==='varsity'&&i===1){x=424;x2=816}
-   if(key==='varsity'&&i===2)x=815;
-   return cut(a,x,y,x2-x,y2-y);
-  });
+  sprites[key]=cells(9,i=>worn.sheetFor(key,i)||key,(a,i)=>propCell(a,key,i));
  }
  const allScenes=Object.values(roomEditions).map(r=>[r.atlas,r.editions.map(([key])=>key)]);
  allScenes.push(['destinations',['fuji','tokyo',null,'home']],['weekend',['noodle','cafe','river','birthday']],['seasons',['xmas','fireworks','studio','disco']]);
  for(const [id,keys] of allScenes){
-  const a=$(id),w=a.naturalWidth/2,h=a.naturalHeight/2;
-  const edge=id.endsWith('sets')?4:2;
-  keys.forEach((key,j)=>{
-   if(!key)return;
-   const crop=[w*(j%2)+edge,h*Math.floor(j/2)+edge,w-edge*2,h-edge*2];
-   backdrops[key]={sheet:a,crop,width:720,height:540};
+  sceneSheets.add(id);
+  const sheet=artSheets.get(id).preview,edge=id.endsWith('sets')?4:2;
+  keys.forEach((key,slot)=>{
+   if(key)backdrops[key]={source:id,slot,edge,sheetWidth:+sheet.dataset.w||sheet.naturalWidth,width:720,height:540};
   });
  }
- backdrops.seoul=$('seoul');
- backdrops.aisle=$('aisle');
- // The skyline stays behind the lens. It is never sampled by the photo canvas.
+ for(const id of ['seoul','aisle']){
+  sceneSheets.add(id);
+  const img=artSheets.get(id).preview;
+  backdrops[id]={source:id,width:+img.dataset.w||img.naturalWidth,height:+img.dataset.h||img.naturalHeight};
+ }
  document.querySelector('.skylinePane').append($('nightHorizon'));
- // Let the browser release the uncropped source sheets.
- $('sheets').replaceChildren();
 }
 function fillFX(c,index,power){
  if(!index||!power)return;
@@ -593,7 +685,7 @@ function paintStroke(c,stroke){
  if(stroke.length>3){c.beginPath();c.moveTo(x,y);for(let i=3;i<stroke.length;i+=2)c.lineTo(stroke[i],stroke[i+1]);c.stroke()}
 }
 const wires=window.FourEarphones;
-const masks=new WeakMap();
+let masks=new WeakMap();
 function overlaySource(o){
  if(!o.strokes.length)return o.img;
  const prev=masks.get(o);if(prev&&prev.rev===o.rev)return prev.canvas;
@@ -3516,6 +3608,7 @@ function alignRoomFrames(room,slot){
 function setRoomLabels(i,slot){
  const room=rooms[i];
  document.body.dataset.booth=room.key;
+ if(room.key==='rain')requestSheet('nightHorizon');
  document.querySelector('meta[name="theme-color"]').content=room.color;
  text('roomName',room.name);text('roomNo',num(i));text('roomTotal',String(rooms.length).padStart(2,'0'));
  $('localPose').dataset.key=room.sample;
@@ -3730,11 +3823,8 @@ function startUI(){
  window.addEventListener('pagehide',leave);
  setupFilm();initPen();setupScenes();setupRail();$('petShot').onclick=petBurst;enableDrag();enablePaper();updatePieces();setPanel('props');
 }
-async function init(){
- $('desk').inert=true;
- const ok=await Promise.all(Array.from($('sheets').children).map(readAsset));
- if(ok.some(x=>!x)){text('loading','样片未读全，请打开分享包的 index.html。');return}
- prepArt();startUI();setupRooms();ready=true;$('desk').inert=false;refresh();hide('loading');
+function init(){
+ prepArt();startUI();setupRooms();ready=true;refresh();hide('loading');
  // Room decoration is independent of the camera and the image pipeline.
  try{
   houseCurtain=window.createRoomDrapes?.({
@@ -3745,5 +3835,8 @@ async function init(){
  }catch(err){hide('curtainRig');console.warn('拍照亭布景未能打开',err)}
  if(location.hash==='#phone'&&!$('dialog').open)openPhone();
 }
-init().catch(()=>{text('loading','人生四格尚未打开，请用浏览器打开完整版 index.html。');hide('loading',false)});
+try{init()}catch(error){
+ console.error('拍照亭启动失败',error);
+ text('loading','拍照亭没有打开，请刷新重试。');hide('loading',false);
+}
 })();

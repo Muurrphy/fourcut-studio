@@ -12,11 +12,16 @@ window.FourEarphones=(()=>{
  function pinkBody(sprite){
   if(players.has(sprite))return players.get(sprite);
   const cell=document.createElement('canvas');cell.width=cell.height=420;
-  const c=cell.getContext('2d');c.save();c.scale(420/358,420/358);c.translate(-389,-885);
+  const c=cell.getContext('2d');c.scale(420/358,420/358);c.translate(-389,-885);
   c.beginPath();c.moveTo(447,905);c.lineTo(622,905);
   c.bezierCurveTo(656,905,678,927,681,971);
   c.lineTo(681,1228);c.lineTo(447,1228);c.closePath();c.clip();
-  c.imageSmoothingQuality='high';c.drawImage(sprite,418,836,418,418);c.restore();
+  function paint(){
+   c.clearRect(389,885,358,358);
+   c.imageSmoothingQuality='high';c.drawImage(sprite,418,836,418,418);
+  }
+  paint();
+  sprite.addEventListener('artupdate',paint);
   players.set(sprite,cell);return cell;
  }
  function connect(o){

@@ -2,8 +2,7 @@
 // Normalized square canvases keep brush paths, flip and scaling in one space.
 window.FourWearables=(()=>{
  'use strict';
- const img=id=>document.getElementById(id);
- const hair=img('hairfront'),headsets=img('headsetfront'),rose=img('rosefront');
+ const hair='hairfront',headsets='headsetfront';
  const sources={
   'ribbon:2':[hair,6,48,621,566],
   'holiday:1':[hair,629,79,1251,555],
@@ -25,7 +24,7 @@ window.FourWearables=(()=>{
   c.drawImage(sheet,x*sx,y*sy,w*sx,h*sy,300-w*scale/2,300-h*scale/2,w*scale,h*scale);
   return c.canvas;
  }
- function pink(){
+ function pink(rose){
   const c=surface(880),sx=rose.naturalWidth/2172,sy=rose.naturalHeight/724;
   c.drawImage(rose,65*sx,90*sy,2042*sx,558*sy,13,311,854,258);
   return c.canvas;
@@ -74,12 +73,16 @@ window.FourWearables=(()=>{
   }
   return c.canvas;
  }
- function sprite(group,id){
+ function sheetFor(group,id){
+  const key=group+':'+id;
+  return key==='millennium:7'?'rosefront':sources[key]?.[0];
+ }
+ function sprite(group,id,sheet){
   const k=group+':'+id;
-  if(k==='millennium:7')return pink();
+  if(k==='millennium:7')return pink(sheet);
   if(k==='lineart:2')return round();
   if(k==='holiday:7')return stars();
-  return sources[k]?front(sources[k]):null;
+  return sources[k]?front([sheet,...sources[k].slice(1)]):null;
  }
  // Half-width and half-height in local sticker coordinates, plus an optional
  // vertical offset. Use the same footprint for selection, handles and hand rail.
@@ -115,5 +118,5 @@ window.FourWearables=(()=>{
  };
  function plan(group,id){return positions[group+':'+id]}
  function isGlasses(group,id){return !!glasses[group+':'+id]}
- return {sprite,box,plan,isGlasses};
+ return {sprite,sheetFor,box,plan,isGlasses};
 })();
