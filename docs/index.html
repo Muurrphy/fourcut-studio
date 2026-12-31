@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ecc6cc">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src data:; media-src 'self' blob:; connect-src blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>人生四格</title>
+<meta name="description" content="和朋友在家拍一条人生四格。打开相机或从相册选照片，贴上喜欢的道具，留一张自己的四格相纸。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-9 16 16)'%3E%3Crect x='6' y='1' width='20' height='30' rx='4' fill='%23233457'/%3E%3Crect x='9' y='4' width='14' height='10' rx='1.5' fill='%23c0d7f4'/%3E%3Crect x='9' y='16' width='14' height='10' rx='1.5' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="booth.css">
+<link rel="stylesheet" href="lettering.css">
+<link rel="stylesheet" href="studios.css">
+<link rel="stylesheet" href="rooms.css">
+</head>
+<body data-booth="pop">
+<div id="interiors" aria-hidden="true">
+ <div class="interior" data-interior="sunday">
+  <div class="wallShade"></div>
+  <div class="dayWindow">
+   <div class="blueSky"><i></i><i></i><i></i></div>
+   <div class="transom"></div>
+   <div class="silhouette"></div>
+  </div>
+  <div class="wallScript">
+   <span class="stampBloom"></span>
+   <span class="shopName"><b lang="ko">연남사진관</b><small>YEONNAM PHOTO STUDIO</small></span>
+   <span class="stampBloom"></span>
+  </div>
+  <div class="alcove">
+   <div class="upstageWall"><b></b><b></b><b></b></div>
+   <div class="leftReturn"></div><div class="rightReturn"></div>
+   <div class="soffit"></div><div class="floorboards"></div>
+  </div>
+  <div class="worktop"></div>
+ </div>
+ <div class="interior" data-interior="mono">
+  <div class="wallScript">
+   <div class="marqueeWing"></div>
+   <span>Dressing Room</span>
+   <div class="marqueeWing"></div>
+  </div>
+  <div class="veneer"><i></i><i></i><i></i><i></i></div>
+  <div class="alcove">
+   <div class="upstageWall"><b></b><b></b><b></b></div>
+   <div class="leftReturn"></div><div class="rightReturn"></div>
+   <div class="soffit"></div><div class="floorboards"></div>
+  </div>
+  <div class="worktop"></div>
+ </div>
+ <div class="interior current" data-interior="pop">
+  <div class="tileGlow"></div>
+  <div class="vinyl">
+   <div class="showerRod"></div>
+   <div class="vinylPane"></div>
+   <div class="hooks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="wallScript">
+   <span class="clubDisc"></span>
+   <span class="clubName"><b lang="ko">홍대 스티커사진</b><small>PHOTO CLUB <i>’03</i></small></span>
+  </div>
+  <div class="alcove">
+   <div class="upstageWall"><b></b><b></b><b></b></div>
+   <div class="leftReturn"></div><div class="rightReturn"></div>
+   <div class="soffit"></div><div class="floorboards"></div>
+  </div>
+  <div class="worktop"></div>
+ </div>
+ <div class="interior" data-interior="rain">
+  <div class="washroomWall"></div>
+  <div class="nightWindow">
+   <div class="skylinePane"></div>
+   <div class="skyTram"></div>
+   <canvas id="rainWindow" width="1" height="1"></canvas>
+   <div class="slats"></div>
+  </div>
+  <div class="waterPipes"><i></i><i></i></div>
+  <div class="wallScript"><i></i><time id="nightClock" aria-hidden="true">··:··</time><i></i></div>
+  <div class="alcove">
+   <div class="upstageWall"><b></b><b></b><b></b></div>
+   <div class="leftReturn"></div><div class="rightReturn"></div>
+   <div class="soffit"></div><div class="floorboards"></div>
+  </div>
+  <div class="worktop"><div class="porcelain" aria-hidden="true">
+ <svg viewBox="0 0 760 166" preserveAspectRatio="none" focusable="false">
+  <defs>
+   <linearGradient id="basinSteel" x1="0" x2=".08" y1="0" y2="1">
+    <stop stop-color="#161a36"/><stop offset=".12" stop-color="#7e8ac5"/><stop offset=".24" stop-color="#424978"/>
+    <stop offset=".43" stop-color="#363959"/><stop offset=".68" stop-color="#606a9e"/><stop offset=".94" stop-color="#a6b3e2"/><stop offset="1" stop-color="#39405e"/>
+   </linearGradient>
+   <linearGradient id="faucetChrome">
+    <stop stop-color="#20233e"/><stop offset=".07" stop-color="#dd94c8"/><stop offset=".11" stop-color="#e9e6ff"/>
+    <stop offset=".19" stop-color="#656997"/><stop offset=".32" stop-color="#302b43"/><stop offset=".57" stop-color="#14172e"/>
+    <stop offset=".75" stop-color="#586595"/><stop offset=".88" stop-color="#d6ecff"/><stop offset=".91" stop-color="#788ed9"/><stop offset="1" stop-color="#13152b"/>
+   </linearGradient>
+   <linearGradient id="basinInterior" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#0c1029"/><stop offset=".34" stop-color="#1b2142"/><stop offset=".76" stop-color="#38416f"/><stop offset="1" stop-color="#737eb2"/>
+   </linearGradient>
+   <linearGradient id="pinkBounce">
+    <stop stop-color="#fb609f"/><stop offset=".17" stop-color="#df85cc"/><stop offset=".45" stop-color="#6c77ba"/>
+    <stop offset=".8" stop-color="#7597ff"/><stop offset="1" stop-color="#a7d9ff"/>
+   </linearGradient>
+   <linearGradient id="sensor" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#70c5ff"/><stop offset=".5" stop-color="#eadaff"/><stop offset="1" stop-color="#ff5997"/>
+   </linearGradient>
+  </defs>
+  <path d="M65 35H694L748 120V144L711 163H48L12 144V120Z" fill="#0d1024" stroke="#566490" stroke-width="2"/>
+  <path d="M65 33H695L748 118L709 140H51L12 118Z" fill="url(#basinSteel)" stroke="url(#pinkBounce)" stroke-width="3"/>
+  <path d="M132 57H628L667 103L647 121H113L93 103Z" fill="url(#basinInterior)" stroke="#c4cfed" stroke-width="2"/>
+  <path d="M132 59L183 99H570L628 59M183 99L114 119M570 99L646 119" stroke="#a6c5ff" stroke-opacity=".24" fill="none" stroke-width="2"/>
+  <path d="M92 103L131 58H629L668 103" fill="none" stroke="#111328" stroke-width="5"/>
+  <path d="M106 108L117 118H647L656 106" stroke="url(#pinkBounce)" stroke-width="2" fill="none"/>
+  <path d="M315 106H445L451 111H309Z" fill="#0d1125" stroke="#9da9cd"/>
+  <path d="M49 147H713L705 152H57Z" fill="url(#pinkBounce)" opacity=".85"/>
+  <path d="M49 154H709" stroke="#8795ba" stroke-width="1" opacity=".6"/>
+  <g id="sinkFittings">
+   <path d="M331 51L340 39H420L429 51V55H331Z" fill="#0c122a" stroke="#959ac5"/>
+   <path d="M345 49V10L355 2H405L415 10V49Z" fill="url(#faucetChrome)" stroke="#111629" stroke-width="2"/>
+   <path d="M353 8H407L426 35H334Z" fill="url(#basinSteel)" stroke="#c3d0f7"/>
+   <path d="M334 34H426V43L420 48H340L334 43Z" fill="url(#faucetChrome)"/>
+   <rect x="350" y="36" width="60" height="9" rx="2" fill="#090e20"/>
+   <path d="M356 40.5H404" stroke="url(#sensor)" stroke-width="2.8"/>
+   <path d="M309 41H267M451 41H493" stroke="#131737" stroke-width="6" stroke-linecap="round"/>
+   <path d="M307 41H281" stroke="#f872ae" stroke-width="2" stroke-linecap="round"/>
+   <path d="M453 41H472" stroke="#73bcff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+ </svg>
+</div></div>
+  <div class="outsideLight"></div>
+ </div>
+</div>
+<div class="frontFrame" aria-hidden="true">
+ <span class="fascia"></span>
+ <span class="jamb leftPost"></span><span class="jamb rightPost"></span>
+ <span class="sill"></span>
+</div>
+<header class="shell">
+ <div class="brand"><span id="badge" aria-hidden="true"><i></i><i></i><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-heart"/></svg></span><h1>人生四格</h1></div>
+ <nav aria-label="工作区">
+  <button id="shootTab" aria-pressed="true"><span class="backGlyph"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-arrow-left"/></svg></span>拍摄</button>
+  <button id="inspire" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-cards"/></svg><span data-label>主题套装</span></button>
+  <button id="printTab" aria-pressed="false">排版<span class="wideOnly">与保存</span></button>
+ </nav>
+ <div class="helpbar">
+  <button id="phoneOpen" aria-label="手机打开" aria-haspopup="dialog" title="手机打开"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-qr-code"/></svg><span>手机打开</span></button>
+  <details id="extraMenu">
+   <summary aria-label="更多选项" title="更多选项"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-dots-three"/></svg></summary>
+   <div class="extraList">
+    <button id="help"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-question"/></svg>使用帮助</button>
+    <button id="clear"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-trash-simple"/></svg>清空四格</button>
+   </div>
+  </details>
+ </div>
+</header>
+<main class="shell" id="studio">
+ <section id="desk" aria-label="人生四格拍摄区">
+  <aside class="roll" aria-label="四格照片">
+   <div class="photoWire" aria-hidden="true"></div>
+   <div class="paperMouth" aria-hidden="true"><i></i></div>
+   <div class="miniPaper">
+    <i class="washi" aria-hidden="true"></i>
+    <div id="stripList" role="group" aria-label="四格"></div>
+    <div class="paperTag"><i id="rollText">Hongdae 03</i><small id="rollTag">04</small></div>
+   </div>
+   <span id="rollHint"></span>
+  </aside>
+  <article class="booth">
+   <div class="sourcebar">
+    <div class="sourceName"><span id="source">弘大千禧样片</span><small id="indexText">01 / 04</small></div>
+    <div class="srcBtns">
+     <button id="quickGrab" aria-pressed="false" aria-controls="grabBar" title="隔空拿道具"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-hand-grabbing"/></svg><span id="quickGrabText">隔空拿道具</span></button>
+     <button id="camOff" hidden>关相机</button>
+     <button id="undo" title="撤销" aria-label="撤销" disabled><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-arrow-u-up-left"/></svg><span>撤销</span></button>
+     <button id="enlarge" aria-pressed="false" aria-keyshortcuts="F" title="放大取景（F）" aria-label="放大取景"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-arrows-out"/></svg><span data-label>放大取景</span></button>
+    </div>
+   </div>
+   <div id="mirrorFrame">
+    <div class="moulding" aria-hidden="true">
+     <span class="bulbs bulbsLeft"><i></i><i></i><i></i><i></i><i></i></span><span class="bulbs bulbsRight"><i></i><i></i><i></i><i></i><i></i></span>
+     <span class="mirrorDecal"></span>
+     <span class="lampBrow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+     <span class="tubeLight"></span><span class="mirrorTrim"></span>
+     <span id="mirrorMeter"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div id="view">
+     <video id="stream" autoplay muted playsinline tabindex="-1" aria-hidden="true"></video>
+     <canvas id="stage" width="1120" height="840" aria-label="实时取景与道具编辑区域" tabindex="0"></canvas>
+     <span id="propBrushTip" hidden aria-hidden="true"></span>
+     <div id="ghost" hidden><canvas id="ghostpic" width="640" height="480"></canvas></div>
+     <canvas id="handRail" width="360" height="810" hidden aria-label="取景框外的道具架"></canvas>
+     <canvas id="handCue" width="1440" height="810" hidden aria-hidden="true"></canvas>
+     <div class="cornerMarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+     <div id="cutLine" hidden></div>
+     <div id="countdown" hidden><div id="bigNum"></div><span id="hintBig"></span></div>
+     <div id="flash" aria-hidden="true"></div>
+     <div id="loading" role="status">正在准备样片…</div>
+    </div>
+    <button type="button" id="nightLamp" aria-label="镜前灯" aria-pressed="true" title="关掉镜前灯，看看夜景">
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8">
+      <path d="M12 3v9M7.3 6.2a8 8 0 1 0 9.4 0"/>
+     </svg>
+    </button>
+   </div>
+   <div id="toolSlot" aria-hidden="true" hidden></div>
+   <div class="grabBar" id="grabBar" hidden>
+    <span id="grabNote" role="status">把手伸到右侧道具架，捏住喜欢的道具移进来。</span>
+    <button id="moreRail">换一排</button><button id="endRail">收起</button>
+   </div>
+   <div id="cueStrip" hidden><span id="cueLine"></span><button id="cueDraw">再抽</button><button id="cueOff">退出</button></div>
+   <div class="lockrow" id="locks" hidden>
+    <button id="lockL" aria-pressed="false">定住左边</button>
+    <button id="splitSettings" title="移动中线" aria-label="移动中线" aria-pressed="false">中线</button>
+    <button id="lockR" aria-pressed="false">定住右边</button>
+   </div>
+   <div id="lineSettings" hidden><label>两边的分界<input id="line" type="range" min="22" max="78" value="50"></label><button id="mid">居中</button></div>
+   <div id="petBar" hidden><span id="petText">不用等它摆好。连抓六张，自己挑。</span><button id="petShot">宠物抓拍</button></div>
+   <div id="entryBar" class="shutterRow">
+    <button id="files" class="sideAction"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-images-square"/></svg><span>从相册选</span></button>
+    <button id="cam" class="solid shutter"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-camera"/></svg><span data-label>打开相机</span></button>
+    <button id="shelf" class="sideAction" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-image-square"/></svg><span>用样片</span></button>
+   </div>
+   <div id="captureBar" class="shutterRow" hidden>
+    <label id="timerbox" class="timer">倒数<select id="timer" aria-label="倒数"><option value="0">无</option><option selected value="3">3 秒</option><option value="5">5 秒</option><option value="8">8 秒</option></select></label>
+    <button class="solid shutter" id="snap">拍第 1 格</button>
+    <button id="series" class="outline">连拍四格</button>
+   </div>
+   <div id="reviewBar" class="shutterRow" hidden><button id="replace" class="outline" aria-haspopup="dialog">换照片</button><button class="solid shutter" id="next">下一格</button><button id="drop" class="outline">移除</button></div>
+   <div id="cameraTools" class="stripControls" hidden>
+    <button id="pickLive">相册</button><button id="mirror" type="button"><span data-label>镜像</span></button><button id="switchCam">换镜头</button><button id="splitMode" aria-pressed="false" aria-controls="locks">分开拍</button><button id="sound" aria-pressed="true">快门声开</button>
+   </div>
+   <div id="cancelRow" hidden><button id="cancelSeries" class="solid">停一下</button></div>
+  </article>
+  <section id="actbar" hidden aria-label="编辑所选道具">
+   <div class="toolSettings" id="objSettings">
+    <span id="objName"></span>
+    <label>大小<input type="range" min="45" max="2260" id="objSize" aria-label="道具大小"></label>
+    <div id="wireTools" hidden role="group" aria-label="有线耳机">
+     <button type="button" id="wearBuds" title="将耳塞移到耳边，可拖动微调">试戴</button>
+     <button type="button" id="shareBuds" title="将耳塞分到画面两侧，可拖动微调">一人一只</button>
+     <button type="button" id="reelBuds" title="把耳塞收回随身听旁">收线</button>
+    </div>
+   </div>
+   <div class="toolSettings" id="brushOptions" hidden>
+    <label>笔刷大小<input id="brushRadius" type="range" min="8" max="100" value="35" aria-label="笔刷大小"></label>
+    <button type="button" id="undoStroke" disabled title="撤回这件道具的最后一笔"><svg class="ico" aria-hidden="true"><use href="#pc-arrow-u-up-left"/></svg>撤一笔</button>
+    <button type="button" id="unbrush" disabled title="恢复这件道具被擦掉或遮挡的部分">全部还原</button>
+   </div>
+   <div class="toolSettings" id="angleOptions" hidden>
+    <label><span>角度</span><input type="range" id="objAngle" min="-180" max="180" step="1" value="0" aria-label="旋转角度"></label>
+    <button type="button" id="turnMinus" aria-label="逆时针转一度" title="逆时针转一度">−</button>
+    <output id="degrees" for="objAngle">0°</output>
+    <button type="button" id="turnPlus" aria-label="顺时针转一度" title="顺时针转一度">＋</button>
+    <button type="button" id="turnZero">归零</button>
+   </div>
+   <div class="toolSettings" id="otherObj" hidden>
+    <button type="button" id="passObj">递给下一格</button>
+    <button type="button" id="allObj">复制到四格</button>
+   </div>
+   <div class="propActions">
+    <button type="button" id="brush" aria-controls="brushOptions" aria-pressed="false" title="在道具上涂抹，露出被挡住的部分">
+     <svg class="toolLine" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 10-11a2.3 2.3 0 0 1 3.3-.1L21 8.4a2.3 2.3 0 0 1 0 3.3L13 20H7.5L4 16.8a.6.6 0 0 1 0-.8Z"/><path d="m9 10.5 7 6.5M13 20h8"/></svg>
+     <span data-label>局部擦除</span>
+    </button>
+    <button type="button" id="flipObj" aria-label="左右翻转" title="左右翻转">
+     <svg class="toolLine" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 3v2m0 3v2m0 3v2m0 2v1M9 6 2.5 18H9Z"/><path d="m15 6 6.5 12H15Z" fill="currentColor" fill-opacity=".28"/></svg>
+     <span>翻转</span>
+    </button>
+    <button type="button" id="rotateObj" aria-expanded="false" aria-controls="angleOptions" title="精确调整旋转角度">
+     <svg class="toolLine" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 10a8.6 8.6 0 1 0-.9 6M21 4.5V10h-5.5"/><path d="m12 7.5 4.5 4.5-4.5 4.5L7.5 12Z" fill="currentColor" fill-opacity=".14"/></svg>
+     <span>旋转</span>
+    </button>
+    <button type="button" id="copyObj" aria-expanded="false" aria-controls="otherObj" title="复制到其他格">
+     <svg class="toolLine" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 5V4.7c0-1.1-.8-2-2-2H4.7c-1.1 0-2 .9-2 2v8.8c0 1.1.9 2 2 2H5"/></svg>
+     <span>复制</span>
+    </button>
+    <button type="button" id="removeObj" title="从这一格移除道具">
+     <svg class="ico" aria-hidden="true"><use href="#pc-trash-simple"/></svg><span>移除</span>
+    </button>
+    <button type="button" id="doneObj" title="收起道具工具">
+     <svg class="toolLine" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" stroke-width="2.3"/></svg><span>完成</span>
+    </button>
+   </div>
+  </section>
+  <aside class="panel">
+   <nav id="panels" aria-label="拍摄工具">
+    <button data-panel="props" aria-pressed="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-smiley-sticker"/></svg>道具</button>
+    <button data-panel="filters"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-film-strip"/></svg>滤镜</button>
+    <button data-panel="scenery"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-mountains"/></svg>背景</button>
+    <button data-panel="poses"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-user-focus"/></svg>姿势</button>
+    <button data-panel="edit"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-sliders-horizontal"/></svg>调整</button>
+   </nav>
+   <div class="drawers">
+   <div id="poses" hidden>
+   <div id="groups" class="switch" role="group" aria-label="和谁一起拍"></div>
+   <section id="poseArea" class="pose" aria-label="摆姿指导">
+    <button id="poseDemo" title="放大动作图"><canvas id="posepic" width="288" height="216"></canvas></button>
+    <div class="poseCopy"><h2 id="poseName">一起托腮</h2><p id="poseNote"></p>
+     <div class="poseTools"><button id="poseNext">下个动作</button><button id="poseGhost" aria-pressed="false">在镜头里显示</button></div>
+    </div>
+   </section>
+   <div id="poseList" role="group" aria-label="选一个动作看示范"></div>
+   <button id="challenge" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-cards"/></svg><b>抽张任务卡</b><span>盲抽 · 四格小剧场</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-caret-right"/></svg></button>
+   <section id="taskArea" aria-label="任务卡" hidden>
+    <div class="taskHead"><span id="cardTag">任务卡</span><button id="exitCards" type="button">返回动作</button></div>
+    <div class="cardBody" aria-live="polite">
+     <h2 id="cardTitle"></h2><p id="cardPrompt"></p>
+    </div>
+    <div id="cardActions">
+     <button id="drawTask">再抽一张</button>
+     <button id="mysteryTask" aria-pressed="false">盲抽</button>
+     <button id="playTask" aria-pressed="false">四格小剧场</button>
+    </div>
+    <div id="cardExtras">
+     <button id="previousTask" hidden>上一张</button>
+     <button id="peekTask" hidden>提前揭晓</button>
+     <button id="showPlay" hidden>看完整剧情</button>
+    </div>
+   </section>
+   </div>
+   <div id="props">
+    <div class="charmBar" role="group" aria-label="本间装饰和拍照亭选择">
+     <button type="button" id="autoDecor" aria-controls="stage stripList">
+      <canvas id="charmSwatch" width="174" height="98" aria-hidden="true"></canvas>
+      <span data-label>一键装饰</span>
+     </button>
+     <button type="button" id="removeDecor" hidden title="撤下自动添加的贴纸" aria-label="撤下自动添加的贴纸" aria-controls="stage stripList">撤下</button>
+     <button type="button" id="roomCatalog" aria-haspopup="dialog" aria-controls="dialog" title="查看四间的限定道具">
+      <span id="trayStatus"></span>
+      <svg class="ico" aria-hidden="true"><use href="#pc-caret-right"/></svg>
+     </button>
+    </div>
+    <div id="propCats" role="group" aria-label="本间限定道具"></div>
+    <div id="propGrid" role="group" aria-label="道具架"></div>
+    <div class="propEnd">
+     <button id="grab" aria-pressed="false" aria-controls="grabBar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-hand-grabbing"/></svg><span data-label>隔空拿道具</span></button>
+     <button class="under" id="dress">整套造型</button><button class="under" id="uploadObj">上传道具</button>
+    </div>
+   </div>
+   <div id="filters" hidden>
+    <div class="filmTop"><h2>35mm 胶片</h2><button type="button" id="filmContact">同屏对比</button><button type="button" id="holdOriginal" aria-pressed="false" title="按住比较原片与调色">按住看原片</button></div>
+    <div id="filmStocks" role="group" aria-label="彩色负片"></div>
+    <p id="stockNote" hidden></p>
+    <label class="adjust">浓度<input id="strength" type="range" min="0" max="100" value="85"><output id="strengthVal">85</output></label>
+    <details id="filmDetails" hidden>
+     <summary>胶片微调 <small>曝光 / 颗粒 / 光晕</small></summary>
+     <label class="adjust">曝光<input type="range" id="filmEv" min="-15" max="15" step="1" value="0"><output id="filmEvVal">0 EV</output></label>
+     <label class="adjust">颗粒<input type="range" id="filmGrain" min="0" max="100" value="55"><output id="filmGrainVal">55</output></label>
+     <label class="adjust">光晕<input type="range" id="filmGlow" min="0" max="100" value="50"><output id="filmGlowVal">50</output></label>
+     <button id="resetFilm" type="button" class="under">恢复胶片默认值</button>
+    </details>
+    <button class="outline wide" id="sameFilter">应用到四格</button>
+    <h2 class="otherLooks">其他滤镜</h2>
+    <div id="looks"></div>
+   </div>
+   <section id="scenery" hidden>
+    <div class="sceneHeading">
+     <p id="sceneInfo">点图换背景</p>
+     <button type="button" id="sceneReset" aria-pressed="true">原背景</button>
+    </div>
+    <div id="sceneGroups" role="group" aria-label="背景分类"></div>
+    <div id="matteTools" hidden>
+     <div class="matteRow"><button id="keepDetail" aria-pressed="false">补回来</button><button id="eraseDetail" aria-pressed="false">擦掉</button><button id="undoDetail">撤一笔</button><button id="finishDetail" hidden>完成</button></div>
+     <div id="retouch" hidden><label class="adjust">笔刷<input type="range" id="pen" min="10" max="185" value="54"><output id="penVal">54</output></label>
+      <p id="penHelp">在照片上涂抹，把手机或头发补回来。</p></div>
+    </div>
+    <div id="places" role="group" aria-label="选择背景"></div>
+    <div class="sceneFoot">
+     <button id="bgAll" type="button">四格用同一张</button>
+     <button id="bgSeries" type="button" title="按顺序给四格配上这组背景">四格各一张</button>
+    </div>
+    <button id="sceneFile" class="under">自带背景</button>
+    <p id="sceneStatus" role="status"></p>
+   </section>
+   <div id="edit" hidden>
+    <h2>构图</h2>
+    <p>放大后拖动照片，调整想保留的位置。双指也能缩放。</p>
+    <label class="adjust">缩放<input type="range" id="zoom" min="100" max="330" value="100"><output id="zoomVal">100%</output></label>
+    <div class="lineBtns"><button id="flip" class="outline">左右翻转</button><button class="outline" id="reframe">复位</button></div>
+    <button id="splitDemo" class="outline wide" aria-controls="locks" aria-pressed="false">用样片试试分开拍</button>
+    <div id="halfEdit"><h2>留住喜欢的半边</h2><p>保留一边，用相机或另一张照片补齐空出的半边。固定机位更自然。</p>
+     <div class="lineBtns"><button class="outline" id="keepL">留下左边</button><button class="outline" id="keepR">留下右边</button></div></div>
+   </div>
+   </div>
+  </aside>
+  <div class="sundayShelf">
+   <svg viewBox="0 0 226 186" role="presentation" aria-hidden="true" focusable="false">
+    <defs>
+     <linearGradient id="milkGlass">
+      <stop stop-color="#427184" stop-opacity=".83"/><stop offset=".08" stop-color="#98cbd9" stop-opacity=".8"/><stop offset=".2" stop-color="#fbffff" stop-opacity=".85"/><stop offset=".36" stop-color="#a7cce2" stop-opacity=".47"/><stop offset=".72" stop-color="#629fbe" stop-opacity=".69"/><stop offset=".88" stop-color="#cee7f3" stop-opacity=".9"/><stop offset="1" stop-color="#467686" stop-opacity=".84"/>
+     </linearGradient>
+     <linearGradient id="iced" x1="0" x2=".12" y2="1">
+      <stop stop-color="#592e18"/><stop offset=".38" stop-color="#733717"/><stop offset=".67" stop-color="#8e4a25"/><stop offset="1" stop-color="#b8743b"/>
+     </linearGradient>
+     <linearGradient id="sleeveBlue" x1="0" x2="1" y2="0">
+      <stop stop-color="#24547d"/><stop offset=".33" stop-color="#5486be"/><stop offset=".67" stop-color="#3a6fa4"/><stop offset="1" stop-color="#163c65"/>
+     </linearGradient>
+     <g id="flowerPetal">
+      <path d="M0 0Q-13 -20 -4 -27Q6 -34 7 -21Q9 -12 0 0Z" fill="#fffdf5" stroke="#b4aca0" stroke-width=".7"/>
+      <path d="M0 -3Q3 -11 2 -19" fill="none" stroke="#e9dfc9" stroke-width="1.2"/>
+     </g>
+     <g id="daisy">
+      <use href="#flowerPetal"/><use href="#flowerPetal" transform="rotate(36)"/><use href="#flowerPetal" transform="rotate(72)"/><use href="#flowerPetal" transform="rotate(108)"/><use href="#flowerPetal" transform="rotate(144)"/><use href="#flowerPetal" transform="rotate(180)"/><use href="#flowerPetal" transform="rotate(216)"/><use href="#flowerPetal" transform="rotate(252)"/><use href="#flowerPetal" transform="rotate(288)"/><use href="#flowerPetal" transform="rotate(324)"/>
+      <circle r="9" fill="#d18f2d"/><circle r="8" cy="-1" fill="#ffca47"/>
+      <path d="M-6 -2Q-3 -8 4 -5" stroke="#ffe999" fill="none" stroke-width="2" stroke-linecap="round"/>
+     </g>
+    </defs>
+    <ellipse cx="109" cy="169" rx="100" ry="9" fill="#564634" opacity=".2"/>
+    <path d="M54 166Q79 75 90 29M58 165Q50 96 25 54M58 159Q61 89 53 40" fill="none" stroke="#617438" stroke-width="3.2"/>
+    <path d="M46 99Q19 88 20 74Q45 77 46 99M66 99Q70 69 93 69Q89 91 66 99M57 75Q40 52 45 44Q60 49 57 75" fill="#6d9052"/>
+    <use href="#daisy" transform="translate(25 58) rotate(-23) scale(.81 .71)"/>
+    <use href="#daisy" transform="translate(88 35) rotate(19) scale(.95 .82)"/>
+    <use href="#daisy" transform="translate(50 35) rotate(-7) scale(.7)"/>
+    <path d="M43 95H69V112Q91 121 87 155L81 168Q58 175 30 168L26 152Q22 122 43 112Z" fill="url(#milkGlass)" stroke="#6a8f9b" stroke-width="1.4"/>
+    <ellipse cx="56" cy="95" rx="16" ry="4.6" fill="url(#milkGlass)" stroke="#e2f8ff"/>
+    <ellipse cx="56" cy="136" rx="29" ry="6" fill="#b9e2ff" opacity=".55"/>
+    <path d="M36 126q-7 16 -2 28M70 166q12 -2 13 -17" fill="none" stroke="#f8ffff" stroke-width="3.8" stroke-linecap="round"/>
+    <g transform="translate(12 -1)">
+     <path d="M167 95L184 19" stroke="#1b2020" stroke-width="6" stroke-linecap="square"/>
+     <path d="M108 76H185L177 167Q146 177 117 167Z" fill="#eefbff" fill-opacity=".62" stroke="#91acb7" stroke-width="1.6"/>
+     <path d="M111 89Q145 95 182 89L174 164Q145 172 120 164Z" fill="url(#iced)"/>
+     <ellipse cx="146.5" cy="89" rx="35.5" ry="6.8" fill="#c1854b"/>
+     <g fill="#f8c994" fill-opacity=".57" stroke="#fdd2a6" stroke-opacity=".4">
+      <path d="M116 92L124 83L135 85L135 98L123 101Z"/><path d="M141 87L151 80L164 86L154 100L142 96Z"/><path d="M162 94L175 86L179 93L173 103L162 101Z"/>
+     </g>
+     <path d="M107 82Q145 90 186 82L185 72Q146 64 107 72Z" fill="#e3f0f0" fill-opacity=".73" stroke="#97acb5"/>
+     <ellipse cx="146" cy="72" rx="39" ry="6.7" fill="#e9f9ff" fill-opacity=".4" stroke="#a0acb2"/>
+     <path d="M112 105Q145 112 181 105L177 147Q145 156 116 147Z" fill="url(#sleeveBlue)"/>
+     <use href="#daisy" transform="translate(146 128) scale(.49)"/>
+     <path d="M119 84L121 102M123 151L124 162M110 76Q135 82 183 77" stroke="#fff" opacity=".64" stroke-width="2.75" fill="none" stroke-linecap="round"/>
+    </g>
+   </svg>
+   <button id="dayBloom" type="button" title="拿一朵小雏菊" aria-label="给照片加一朵雏菊"></button>
+   <button id="dayCoffee" type="button" title="拿起冰美式" aria-label="给照片加一杯冰美式"></button>
+  </div>
+  <div class="dressingItems">
+  <div class="toiletries" aria-hidden="true">
+ <svg viewBox="0 0 285 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="brushedBrass">
+    <stop stop-color="#80512a"/><stop offset=".08" stop-color="#ebc07c"/><stop offset=".2" stop-color="#fff6d2"/><stop offset=".29" stop-color="#e7b464"/><stop offset=".45" stop-color="#9c6329"/><stop offset=".59" stop-color="#833e17"/><stop offset=".73" stop-color="#c2803a"/><stop offset=".92" stop-color="#fff4ba"/><stop offset="1" stop-color="#ad6f36"/>
+   </linearGradient>
+   <linearGradient id="scentGlass" x1=".04" y1=".15" x2=".95" y2=".85">
+    <stop stop-color="#fffce7" stop-opacity=".8"/><stop offset=".15" stop-color="#ffc1b9" stop-opacity=".58"/><stop offset=".4" stop-color="#985050" stop-opacity=".74"/><stop offset=".6" stop-color="#ffd6c6" stop-opacity=".8"/><stop offset=".72" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#9a3335" stop-opacity=".7"/>
+   </linearGradient>
+   <linearGradient id="blushStick">
+    <stop stop-color="#7a0b23"/><stop offset=".28" stop-color="#ee465f"/><stop offset=".46" stop-color="#c82146"/><stop offset=".8" stop-color="#7d001d"/><stop offset="1" stop-color="#380415"/>
+   </linearGradient>
+   <linearGradient id="enamel"><stop stop-color="#08080a"/><stop offset=".18" stop-color="#554241"/><stop offset=".34" stop-color="#2f1f24"/><stop offset=".89" stop-color="#0a080a"/><stop offset="1" stop-color="#58444a"/></linearGradient>
+   <linearGradient id="makeupTip" x1="0" y1="1" x2=".17" y2="0"><stop stop-color="#32232a"/><stop offset=".45" stop-color="#71483d"/><stop offset="1" stop-color="#e3b999"/></linearGradient>
+  </defs>
+  <ellipse cx="141" cy="136" rx="135" ry="18" fill="#0c0506" fill-opacity=".5"/>
+  <path d="M8 125V133C15 155 261 158 275 133V125Z" fill="url(#brushedBrass)"/>
+  <ellipse cx="141.5" cy="125" rx="133.5" ry="20" stroke="#ffdb9c" stroke-width="1.5" fill="#624237"/>
+  <ellipse cx="141" cy="126" rx="125" ry="16" fill="#251819" stroke="#ba8d50"/>
+  <g transform="translate(24 1)">
+  <g transform="translate(48 95) rotate(-25) scale(1.05) translate(0 0)">
+   <rect x="-3" y="-57" width="6" height="86" rx="2" fill="url(#enamel)"/>
+   <path d="M-4 -42L-6 -57H6L4 -42Z" fill="url(#brushedBrass)"/>
+   <path d="M-6 -57Q-23 -85 0 -86T6 -57Z" fill="url(#makeupTip)"/>
+   <path d="M-8 -65L-12 -77M-4 -66L-7 -83M0 -66V-84" stroke="#efba83" stroke-opacity=".36"/>
+  </g>
+  <g transform="translate(48 95) rotate(16) scale(0.97) translate(0 2)">
+   <rect x="-3" y="-57" width="6" height="86" rx="2" fill="url(#enamel)"/>
+   <path d="M-4 -42L-6 -57H6L4 -42Z" fill="url(#brushedBrass)"/>
+   <path d="M-6 -57Q-23 -85 0 -86T6 -57Z" fill="url(#makeupTip)"/>
+   <path d="M-8 -65L-12 -77M-4 -66L-7 -83M0 -66V-84" stroke="#efba83" stroke-opacity=".36"/>
+  </g>
+  <g transform="translate(48 95) rotate(-6) scale(1) translate(0 -6)">
+   <rect x="-3" y="-57" width="6" height="86" rx="2" fill="url(#enamel)"/>
+   <path d="M-4 -42L-6 -57H6L4 -42Z" fill="url(#brushedBrass)"/>
+   <path d="M-6 -57Q-23 -85 0 -86T6 -57Z" fill="url(#makeupTip)"/>
+   <path d="M-8 -65L-12 -77M-4 -66L-7 -83M0 -66V-84" stroke="#efba83" stroke-opacity=".36"/>
+  </g>
+  <g transform="translate(48 95) rotate(32) scale(0.83) translate(0 12)">
+   <rect x="-3" y="-57" width="6" height="86" rx="2" fill="url(#enamel)"/>
+   <path d="M-4 -42L-6 -57H6L4 -42Z" fill="url(#brushedBrass)"/>
+   <path d="M-6 -57Q-23 -85 0 -86T6 -57Z" fill="url(#makeupTip)"/>
+   <path d="M-8 -65L-12 -77M-4 -66L-7 -83M0 -66V-84" stroke="#efba83" stroke-opacity=".36"/>
+  </g>
+   <ellipse cx="48" cy="73" rx="27" ry="5" fill="#302222" stroke="#f7da9a"/>
+   <path d="M21 73Q48 84 75 73L71 123Q43 133 26 123Z" fill="url(#brushedBrass)"/>
+   <path d="M24 80Q46 88 72 80M26 117Q46 125 70 117" stroke="#f8dc9e" stroke-width="1.25"/>
+   <path d="M25 83l3.5999999999999996 33" stroke="#381c13" opacity=".23"/><path d="M28.85 83l3 33" stroke="#381c13" opacity=".23"/><path d="M32.7 83l2.4 33" stroke="#381c13" opacity=".23"/><path d="M36.55 83l1.7999999999999998 33" stroke="#381c13" opacity=".23"/><path d="M40.4 83l1.2 33" stroke="#381c13" opacity=".23"/><path d="M44.25 83l0.6 33" stroke="#381c13" opacity=".23"/><path d="M48.1 83l0 33" stroke="#381c13" opacity=".23"/><path d="M51.95 83l-0.6 33" stroke="#381c13" opacity=".23"/><path d="M55.8 83l-1.2 33" stroke="#381c13" opacity=".23"/><path d="M59.65 83l-1.7999999999999998 33" stroke="#381c13" opacity=".23"/><path d="M63.5 83l-2.4 33" stroke="#381c13" opacity=".23"/><path d="M67.35 83l-3 33" stroke="#381c13" opacity=".23"/><path d="M71.2 83l-3.5999999999999996 33" stroke="#381c13" opacity=".23"/>
+  </g>
+  <g transform="translate(108 31)">
+   <path d="M5 35L6 9Q12 -3 23 6V35Z" fill="url(#blushStick)"/>
+   <ellipse cx="14" cy="8" rx="10" ry="4.7" transform="rotate(-26 14 8)" fill="#f76677"/>
+   <rect x="3" y="32" width="22" height="34" rx="2" fill="url(#brushedBrass)"/>
+   <rect y="62" width="28" height="43" rx="2" fill="url(#enamel)"/>
+   <rect y="68" width="28" height="6" fill="url(#brushedBrass)"/>
+  </g>
+  <g transform="translate(145 9)">
+   <path d="M35 40V20H65V40L91 52V113L83 124H14L5 112V52Z" fill="url(#scentGlass)" stroke="#fce6be" stroke-width="1.3"/>
+   <path d="M16 68H81L79 113H19Z" fill="#bb4939" opacity=".7"/>
+   <rect x="15" y="57" width="66" height="56" rx="4" stroke="#ffdbb3" fill="url(#scentGlass)" opacity=".76"/>
+   <path d="M8 54L17 60M81 60L88 54M6 111L17 104M80 104L90 111M21 54L38 43H58L77 54" stroke="#fff3d0" stroke-width="1.9"/>
+   <rect x="30" y="11" width="39" height="29" rx="3" fill="url(#brushedBrass)"/>
+   <rect x="34" y="1" width="31" height="11" rx="3" fill="url(#enamel)" stroke="#fbd092"/>
+   <path d="M39 1Q49 -2 60 1M31 37H68" stroke="#ffe5ae"/>
+   <rect x="27" y="64" width="42" height="40" rx="2" fill="#fbf2d8" stroke="#b38a55"/>
+   <path d="M48 70L51 81L62 84L51 87L48 98L45 87L34 84L45 81Z" fill="#967034"/>
+  </g>
+  <path d="M232 38Q239 34 240 21Q242 34 248 38Q242 40 240 51Q239 40 232 38" fill="#ffefd3"/>
+ </svg>
+</div>
+  <button id="vanityJewel" type="button" aria-label="把珍珠链戴进照片" title="把珍珠链戴进照片">
+ <svg viewBox="0 0 275 150" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <radialGradient id="shellPearl" cx=".32" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".21" stop-color="#fff8e8"/><stop offset=".47" stop-color="#e6d9c6"/><stop offset=".72" stop-color="#b19584"/><stop offset=".9" stop-color="#806357"/><stop offset="1" stop-color="#e5c7a6"/></radialGradient>
+   <linearGradient id="caseVelour"><stop stop-color="#380813"/><stop offset=".09" stop-color="#941836"/><stop offset=".35" stop-color="#7c1127"/><stop offset=".68" stop-color="#520f27"/><stop offset=".93" stop-color="#85122c"/><stop offset="1" stop-color="#300617"/></linearGradient>
+   <radialGradient id="caseLining"><stop stop-color="#a4364a"/><stop offset=".85" stop-color="#53091d"/><stop offset="1" stop-color="#2e0a0d"/></radialGradient>
+  </defs>
+  <ellipse cx="148" cy="124" rx="124" ry="17" fill="#150815" fill-opacity=".6"/>
+  <path d="M69 99L56 33C53 9 93 6 146 6Q237 7 235 31L223 93Z" fill="url(#caseVelour)" stroke="#d9a658" stroke-width="2"/>
+  <path d="M80 91L70 36C66 19 107 16 145 16Q221 15 222 34L213 87Z" stroke="#ffc971" stroke-width="1.4" fill="url(#caseLining)"/>
+  <path d="M84 89L77 38Q78 23 144 22Q213 23 215 37L209 83" stroke="#c2635d" stroke-width="2"/>
+  <path d="M145 32L149 43L162 47L149 51L145 64L141 51L128 47L141 43Z" stroke="#fce7b0" stroke-width="1.5" fill="#e3b061"/>
+  <path d="M55 90V113C64 135 226 135 236 112V90Z" fill="url(#caseVelour)" stroke="#6b2035"/>
+  <path d="M55 105C65 127 230 126 236 105M65 117C81 131 213 132 228 117" stroke="#e5b054" stroke-width="2"/>
+  <ellipse cx="145.5" cy="90" rx="90" ry="20" fill="#7a1631" stroke="#dfab53" stroke-width="2.4"/>
+  <ellipse cx="145.5" cy="90" rx="81" ry="14.5" fill="#3c0916" stroke="#c04b57" stroke-width="2"/>
+  <g fill="url(#shellPearl)" stroke="#875938" stroke-width=".4">
+   <circle cx="82.0" cy="92.0" r="4.5"/><circle cx="82.9" cy="90.0" r="4.5"/><circle cx="85.5" cy="88.1" r="4.5"/><circle cx="89.7" cy="86.3" r="4.5"/><circle cx="95.5" cy="84.6" r="4.5"/><circle cx="102.7" cy="83.2" r="4.5"/><circle cx="111.0" cy="82.0" r="4.5"/><circle cx="120.3" cy="81.0" r="4.5"/><circle cx="130.3" cy="80.4" r="4.5"/><circle cx="140.7" cy="80.0" r="4.5"/><circle cx="151.3" cy="80.0" r="4.5"/><circle cx="161.7" cy="80.4" r="4.5"/><circle cx="171.7" cy="81.0" r="4.5"/><circle cx="181.0" cy="82.0" r="4.5"/><circle cx="189.3" cy="83.2" r="4.5"/><circle cx="196.5" cy="84.6" r="4.5"/><circle cx="202.3" cy="86.3" r="4.5"/><circle cx="206.5" cy="88.1" r="4.5"/><circle cx="209.1" cy="90.0" r="4.5"/><circle cx="210.0" cy="92.0" r="4.5"/>
+   <circle cx="83.0" cy="92.0" r="4.5"/><circle cx="88.2" cy="93.5" r="4.5"/><circle cx="93.4" cy="94.8" r="4.5"/><circle cx="98.6" cy="96.1" r="4.5"/><circle cx="103.8" cy="97.2" r="4.5"/><circle cx="109.0" cy="98.1" r="4.5"/><circle cx="114.2" cy="98.7" r="4.5"/><circle cx="119.4" cy="99.0" r="4.5"/><circle cx="124.6" cy="99.0" r="4.5"/><circle cx="129.8" cy="98.7" r="4.5"/><circle cx="135.0" cy="98.1" r="4.5"/><circle cx="140.2" cy="97.2" r="4.5"/><circle cx="145.4" cy="96.1" r="4.5"/><circle cx="150.6" cy="94.8" r="4.5"/><circle cx="155.8" cy="93.5" r="4.5"/><circle cx="161.0" cy="92.0" r="4.5"/>
+   <circle cx="209.0" cy="90.0" r="4.4"/><circle cx="201.8" cy="92.0" r="4.4"/><circle cx="194.7" cy="93.5" r="4.4"/><circle cx="187.5" cy="94.0" r="4.4"/><circle cx="180.3" cy="93.5" r="4.4"/><circle cx="173.2" cy="92.0" r="4.4"/><circle cx="166.0" cy="90.0" r="4.4"/>
+   <circle cx="166.0" cy="92.0" r="4.5"/><circle cx="173.3" cy="96.5" r="4.5"/><circle cx="180.2" cy="101.0" r="4.5"/><circle cx="186.4" cy="105.5" r="4.5"/><circle cx="191.6" cy="110.0" r="4.5"/><circle cx="195.5" cy="114.5" r="4.5"/><circle cx="198.2" cy="119.0" r="4.5"/><circle cx="199.6" cy="123.5" r="4.5"/><circle cx="200.0" cy="128.0" r="4.5"/><circle cx="199.7" cy="132.5" r="4.5"/><circle cx="199.0" cy="137.0" r="4.5"/>
+   <circle cx="196.0" cy="136.0" r="4.5"/><circle cx="188.0" cy="136.9" r="4.5"/><circle cx="179.9" cy="137.8" r="4.5"/><circle cx="171.9" cy="138.6" r="4.5"/><circle cx="163.8" cy="139.3" r="4.5"/><circle cx="155.8" cy="139.9" r="4.5"/><circle cx="147.7" cy="140.3" r="4.5"/><circle cx="139.7" cy="140.6" r="4.5"/><circle cx="131.7" cy="140.8" r="4.5"/><circle cx="123.6" cy="140.8" r="4.5"/><circle cx="115.6" cy="140.6" r="4.5"/><circle cx="107.5" cy="140.2" r="4.5"/><circle cx="99.5" cy="139.7" r="4.5"/><circle cx="91.4" cy="139.0" r="4.5"/><circle cx="83.4" cy="138.1" r="4.5"/><circle cx="75.3" cy="137.1" r="4.5"/><circle cx="67.3" cy="135.9" r="4.5"/><circle cx="59.3" cy="134.6" r="4.5"/><circle cx="51.2" cy="133.1" r="4.5"/><circle cx="43.2" cy="131.4" r="4.5"/><circle cx="35.1" cy="129.7" r="4.5"/><circle cx="27.1" cy="127.9" r="4.5"/><circle cx="19.0" cy="126.0" r="4.5"/><circle cx="11.0" cy="124.0" r="4.5"/>
+  </g>
+  <ellipse cx="144" cy="118" rx="9" ry="7" fill="url(#cordGold)" stroke="#6a4821"/>
+  <circle cx="143" cy="117" r="3.5" fill="#610e20" stroke="#ffe0ab"/>
+  <path d="M43 81L46 95L56 99L46 102L43 115L40 102L30 99L40 95Z" fill="#fff2ca"/>
+ </svg>
+ <span>戴上珍珠链</span>
+</button>
+  </div>
+ </section>
+ <section id="paper" aria-label="排版与导出" hidden>
+  <div id="printStage">
+   <div id="previewWrap"><div class="develop"><canvas id="result" aria-label="相纸预览"></canvas></div></div>
+   <button id="back" class="under">返回拍摄</button>
+  </div>
+  <div class="settings">
+   <h2 id="paperTitle">我的四格相纸</h2>
+   <p id="paperIntro"></p>
+   <div id="order" aria-label="点选一张照片进行排序"></div>
+   <div class="lineBtns orderBtns"><button id="earlier">往上一格</button><button id="later">往下一格</button><button id="backEdit">编辑这格</button></div>
+   <div id="stripSettings">
+   <details class="paperFold" id="paperFold">
+    <summary>相纸样式<span class="chosenPaper"><canvas width="68" height="52" id="paperSwatch" aria-hidden="true"></canvas><span id="paperName"></span></span></summary>
+    <div id="designs"></div>
+   <div class="styleRow">
+    <label>底色<input type="color" id="ink" value="#fffdf7"></label>
+    <label>边框<input type="range" id="edge" min="46" max="99" value="66"></label>
+    <label>圆角<input type="range" id="round" min="0" max="160" value="13"></label>
+   </div>
+   </details>
+   <div class="lineBtns captionRow"><input type="text" id="caption" maxlength="40" aria-label="相纸留言" placeholder="在相纸上写句话"><label><input type="checkbox" id="dateOn" checked>日期</label><input type="date" id="day" autocomplete="off" aria-label="相纸日期，默认使用本机当天日期"></div>
+   <button type="button" class="under" id="useToday" hidden>恢复今天</button>
+   </div>
+   <label class="chooseLayout">保存为<select id="layout"><option value="strip">竖版四格</option><option value="pair">双份 · 6 寸冲印</option><option value="social">分享图 · 3∶4</option><option value="phone">手机壁纸 · 9∶16</option><option value="one">单独一张 · 4∶3</option></select></label>
+   <div id="mountChoice" hidden>
+    <h3>相纸外的背景 <span id="mountTitle"></span></h3>
+    <div id="mountGroups" role="group" aria-label="相纸外的背景分类"></div>
+    <div id="mountList"></div>
+   </div>
+   <details class="paperFold" id="formatFold">
+    <summary>尺寸和格式<span id="outputInfo"></span></summary>
+    <div class="exports">
+     <label>宽度（像素）<input type="number" id="width" value="1080" step="1" min="320" max="1360" inputmode="numeric"></label>
+     <label>格式<select id="ext"><option value="png">PNG</option><option value="jpeg">JPG</option></select></label>
+    </div>
+    <button type="button" id="standard">恢复推荐尺寸</button>
+   </details>
+   <button class="solid wide download" id="save">保存到设备</button>
+   <p id="saveNote"></p>
+  </div>
+ </section>
+ <footer><span>照片只留在这台设备上，关掉前记得保存。</span><button id="credits">素材与组件说明</button></footer>
+</main>
+  <nav id="roomNav" aria-label="换一间拍照亭">
+   <button type="button" id="roomPrev" aria-label="上一间" title="上一间" disabled><svg class="ico" aria-hidden="true"><use href="#pc-arrow-left"/></svg></button>
+   <span class="whichRoom" aria-live="polite" aria-atomic="true"><span id="roomName">弘大拍贴机</span><small><span id="roomNo">01</span> / <span id="roomTotal">04</span></small></span>
+   <button type="button" id="roomNext" aria-label="下一间" title="下一间" disabled><span>换一间</span><svg class="ico" aria-hidden="true"><use href="#pc-arrow-left"/></svg></button>
+  </nav>
+<div id="curtainRig" hidden>
+ <svg width="0" height="0" class="glyphs" aria-hidden="true" focusable="false">
+  <defs>
+   <linearGradient id="cordGold"><stop stop-color="#794016"/><stop offset=".1" stop-color="#db9a3e"/><stop offset=".23" stop-color="#ffdc8c"/><stop offset=".34" stop-color="#f5ba5a"/><stop offset=".46" stop-color="#fff0c0"/><stop offset=".61" stop-color="#d69942"/><stop offset=".78" stop-color="#8b4e19"/><stop offset=".91" stop-color="#e3ac5c"/><stop offset="1" stop-color="#85521d"/></linearGradient>
+  </defs>
+ </svg>
+ <div id="curtainTrack">
+  <canvas id="roomFabric" width="1" height="1" aria-hidden="true"></canvas>
+  <div class="fabricEdge" data-pull="left" aria-hidden="true"></div>
+  <div class="fabricEdge" data-pull="right" aria-hidden="true"></div>
+  <button class="pullCord" type="button" hidden data-pull="left" aria-label="左侧玻璃门把手" aria-controls="desk"></button>
+  <button class="pullCord" type="button" hidden data-pull="right" aria-label="右侧玻璃门把手" aria-controls="desk"></button>
+  <div class="velvetCard" hidden>
+   <button id="partCurtains" type="button">
+    <svg class="ico" aria-hidden="true"><use href="#pc-arrow-left"/></svg><span>拉开帘子</span><svg class="ico" aria-hidden="true"><use href="#pc-arrow-left"/></svg>
+   </button>
+   <div id="behindCurtains" hidden><span>相机仍开着</span><button type="button" id="curtainCamOff">关闭相机</button></div>
+  </div>
+ </div>
+ <button id="drawCurtains" type="button" aria-expanded="true" aria-controls="desk" title="可以直接拖动丝绒边缘">
+  <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+   <path d="M2 3h22M4 3v18l5-1-2-7c3-2 5-6 5-10m10 0v18l-5-1 2-7c-3-2-5-6-5-10M4 13l3 .6m12 0 3-.6"/>
+  </svg>
+  <span>拉上帘子</span>
+ </button>
+</div>
+<input id="file" type="file" hidden multiple accept="image/*">
+<input id="propFile" type="file" hidden accept="image/png,image/webp,image/jpeg">
+<input id="bgFile" type="file" hidden accept="image/*">
+<div id="msg" role="status" hidden></div>
+<canvas id="float" width="170" height="170" hidden aria-hidden="true"></canvas>
+<dialog id="dialog" aria-labelledby="dtitle"><div id="dhead"><h2 id="dtitle"></h2><button id="close" aria-label="关闭"><svg class="ico" aria-hidden="true" focusable="false"><use href="#pc-x"/></svg></button></div><div id="dbody"></div><div id="dfoot" class="lineBtns"></div></dialog>
+<template id="phoneTemplate">
+ <section class="phoneSheet">
+  <div class="phoneResult" hidden>
+   <img class="phoneCode" alt="人生四格手机打开二维码">
+   <strong class="phoneLead"></strong>
+   <p class="phoneHint"></p>
+   <input class="phoneAddress" type="text" readonly aria-label="二维码对应的网址" dir="ltr" spellcheck="false">
+   <div class="phoneActions">
+    <button type="button" class="outline phoneCopy">复制网址</button>
+    <a class="solid phoneSave" download="人生四格_手机扫码.png">下载二维码</a>
+   </div>
+  </div>
+  <div class="phoneSetup" hidden>
+   <strong>先让手机能访问这个网页</strong>
+   <p>电脑上的本地文件和 localhost 只能在这台电脑打开。把解压后的分享包交给豆包，就能请它帮你生成手机入口。</p>
+   <button type="button" class="solid phoneAsk">复制给豆包的说明</button>
+   <textarea class="phonePrompt" aria-label="给豆包的说明" rows="5" readonly hidden></textarea>
+  </div>
+  <details class="phoneEdit">
+   <summary>换个网址生成</summary>
+   <label for="phoneInput">手机能访问的网页地址</label>
+   <div class="lineBtns">
+    <input id="phoneInput" type="url" placeholder="https://…" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr">
+    <button type="button" class="outline phoneMake">生成</button>
+   </div>
+   <small>只使用域名、端口和路径。请勿填写登录或私密链接。</small>
+  </details>
+  <div class="phoneNotice" role="status" aria-live="polite"></div>
+  <p class="phonePrivacy">扫码会打开新的拍摄页，照片和编辑进度留在当前设备。</p>
+ </section>
+</template>
+<div id="sheets" hidden>
+ <img src="assets/rosefront.webp" id="rosefront" alt="">
+ <img src="assets/hairfront.webp" id="hairfront" alt="">
+ <img src="assets/headsetfront.webp" id="headsetfront" alt="">
+ <img src="assets/kpop.webp" id="kpop" alt="">
+ <img src="assets/seoulhigh.webp" id="seoulhigh" alt="">
+ <img src="assets/varsityday.webp" id="varsityday" alt="">
+ <img src="assets/gaozhong-day.webp" id="gaozhong" alt="">
+ <img src="assets/popsets.webp" id="popsets" alt="">
+ <img src="assets/campussets.webp" id="campussets" alt="">
+ <img src="assets/premieresets.webp" id="premieresets" alt="">
+ <img src="assets/rainsets.webp" id="rainsets" alt="">
+ <img src="assets/popcharms.webp" id="popcharms" alt="">
+ <img src="assets/leafcharms.webp" id="leafcharms" alt="">
+ <img src="assets/oscarettes.webp" id="oscarettes" alt="">
+ <img src="assets/fluxcharms.webp" id="fluxcharms" alt="">
+ <img src="assets/starlet.webp" id="velvet" alt="">
+ <img src="assets/stackcity.webp" id="nightHorizon" alt="">
+ <img src="assets/backstage.webp" id="backstage" alt="">
+ <img src="assets/diva.webp" id="diva" alt="">
+ <img src="assets/millennium.webp" id="millennium" alt="">
+ <img src="assets/implant.webp" id="implant" alt="">
+ <img src="assets/academy.webp" id="academy" alt="">
+ <img src="assets/yeonnam.webp" id="yeonnam" alt="">
+ <img src="assets/hongdae.webp" id="hongdae" alt="">
+ <img src="assets/onyx.webp" id="nightglass" alt="">
+ <img src="assets/duo.webp" id="duo" alt="">
+ <img src="assets/solo.webp" id="solo" alt="">
+ <img src="assets/pair.webp" id="pair" alt="">
+ <img src="assets/group.webp" id="group" alt="">
+ <img src="assets/stickers.webp" id="stickers" alt="">
+ <img src="assets/hand.webp" id="hand" alt="">
+ <img src="assets/cyber.webp" id="cyber" alt="">
+ <img src="assets/punk.webp" id="punk" alt="">
+ <img src="assets/ribbon.webp" id="ribbon" alt="">
+ <img src="assets/pets.webp" id="pets" alt="">
+ <img src="assets/ink.webp" id="lineart" alt="">
+ <img src="assets/wardrobe.webp" id="wardrobe" alt="">
+ <img src="assets/varsity.webp" id="varsity" alt="">
+ <img src="assets/holiday.webp" id="holiday" alt="">
+ <img src="assets/destinations.webp" id="destinations" alt="">
+ <img src="assets/seasons.webp" id="seasons" alt="">
+ <img src="assets/seoul.webp" id="seoul" alt="">
+ <img src="assets/blueaisle.webp" id="aisle" alt="">
+ <img src="assets/weekend.webp" id="weekend" alt="">
+ <img src="assets/picnic.webp" id="picnic" alt="">
+</div>
+<svg class="glyphs" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="pc-arrow-left" viewBox="0 0 256 256"><path d="M112,56V200L40,128Z" opacity="0.2"/><path d="M216,120H120V56a8,8,0,0,0-13.66-5.66l-72,72a8,8,0,0,0,0,11.32l72,72A8,8,0,0,0,120,200V136h96a8,8,0,0,0,0-16ZM104,180.69,51.31,128,104,75.31Z"/></symbol>
+<symbol id="pc-arrow-u-up-left" viewBox="0 0 256 256"><path d="M80,40v96L32,88Z" opacity="0.2"/><path d="M168,80H88V40a8,8,0,0,0-13.66-5.66l-48,48a8,8,0,0,0,0,11.32l48,48A8,8,0,0,0,88,136V96h80a48,48,0,0,1,0,96H80a8,8,0,0,0,0,16h88a64,64,0,0,0,0-128ZM72,116.69,43.31,88,72,59.31Z"/></symbol>
+<symbol id="pc-arrows-out" viewBox="0 0 256 256"><path d="M208,48V208H48V48Z" opacity="0.2"/><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z"/></symbol>
+<symbol id="pc-camera" viewBox="0 0 256 256"><path d="M208,64H176L160,40H96L80,64H48A16,16,0,0,0,32,80V192a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V80A16,16,0,0,0,208,64ZM128,168a36,36,0,1,1,36-36A36,36,0,0,1,128,168Z" opacity="0.2"/><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol>
+<symbol id="pc-cards" viewBox="0 0 256 256"><path d="M192,88V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8H184A8,8,0,0,1,192,88Z" opacity="0.2"/><path d="M184,72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V88A16,16,0,0,0,184,72Zm0,128H40V88H184V200ZM232,56V176a8,8,0,0,1-16,0V56H64a8,8,0,0,1,0-16H216A16,16,0,0,1,232,56Z"/></symbol>
+<symbol id="pc-caret-right" viewBox="0 0 256 256"><path d="M176,128,96,208V48Z" opacity="0.2"/><path d="M181.66,122.34l-80-80A8,8,0,0,0,88,48V208a8,8,0,0,0,13.66,5.66l80-80A8,8,0,0,0,181.66,122.34ZM104,188.69V67.31L164.69,128Z"/></symbol>
+<symbol id="pc-dots-three" viewBox="0 0 256 256"><path d="M240,96v64a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V96A16,16,0,0,1,32,80H224A16,16,0,0,1,240,96Z" opacity="0.2"/><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol>
+<symbol id="pc-film-strip" viewBox="0 0 256 256"><path d="M32,176H224v24a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8ZM216,48H40a8,8,0,0,0-8,8V80H224V56A8,8,0,0,0,216,48Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></symbol>
+<symbol id="pc-hand-grabbing" viewBox="0 0 256 256"><path d="M208,108v44a80,80,0,0,1-160,0V140a20,20,0,0,1,20-20H88V92a20,20,0,0,1,40,0,20,20,0,0,1,40,0v16a20,20,0,0,1,40,0Z" opacity="0.2"/><path d="M188,80a27.79,27.79,0,0,0-13.36,3.4,28,28,0,0,0-46.64-11A28,28,0,0,0,80,92v20H68a28,28,0,0,0-28,28v12a88,88,0,0,0,176,0V108A28,28,0,0,0,188,80Zm12,72a72,72,0,0,1-144,0V140a12,12,0,0,1,12-12H80v24a8,8,0,0,0,16,0V92a12,12,0,0,1,24,0v28a8,8,0,0,0,16,0V92a12,12,0,0,1,24,0v28a8,8,0,0,0,16,0V108a12,12,0,0,1,24,0Z"/></symbol>
+<symbol id="pc-heart" viewBox="0 0 256 256"><path d="M232,102c0,66-104,122-104,122S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32A54,54,0,0,1,232,102Z" opacity="0.2"/><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol>
+<symbol id="pc-image-square" viewBox="0 0 256 256"><path d="M208,40H48a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8h8.69L166.34,106.34a8,8,0,0,1,11.32,0L216,144.69V48A8,8,0,0,0,208,40ZM96,112a16,16,0,1,1,16-16A16,16,0,0,1,96,112Z" opacity="0.2"/><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM48,48H208v77.38l-24.69-24.7a16,16,0,0,0-22.62,0L53.37,208H48ZM208,208H76l96-96,36,36v60ZM96,120A24,24,0,1,0,72,96,24,24,0,0,0,96,120Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,96,88Z"/></symbol>
+<symbol id="pc-images-square" viewBox="0 0 256 256"><path d="M208,40H80a8,8,0,0,0-8,8V176a8,8,0,0,0,8,8H96.69l77.65-77.66a8,8,0,0,1,11.32,0L216,136.69V48A8,8,0,0,0,208,40Zm-88,64a16,16,0,1,1,16-16A16,16,0,0,1,120,104Z" opacity="0.2"/><path d="M208,32H80A16,16,0,0,0,64,48V64H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V192h16a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM80,48H208v69.38l-16.7-16.7a16,16,0,0,0-22.62,0L93.37,176H80Zm96,160H48V80H64v96a16,16,0,0,0,16,16h96Zm32-32H116l64-64,28,28v36Zm-88-64A24,24,0,1,0,96,88,24,24,0,0,0,120,112Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,120,80Z"/></symbol>
+<symbol id="pc-mountains" viewBox="0 0 256 256"><path d="M144,52a20,20,0,1,1,20,20A20,20,0,0,1,144,52Zm49.44,55.92a8,8,0,0,0-13.77,0l-33,55.75-21-35.67H50.35L8,200H248Z" opacity="0.2"/><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l33,56Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></symbol>
+<symbol id="pc-qr-code" viewBox="0 0 256 256"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm-8,88H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96-96H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Z" opacity="0.2"/><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="pc-question" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="pc-sliders-horizontal" viewBox="0 0 256 256"><path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>
+<symbol id="pc-smiley-sticker" viewBox="0 0 256 256"><path d="M224,128a95.91,95.91,0,0,1-4.21,28.21l-63.57,63.58A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M174.92,156c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM232,128a104.35,104.35,0,0,1-4.56,30.56,8,8,0,0,1-2,3.31l-63.57,63.57a7.9,7.9,0,0,1-3.3,2A104,104,0,1,1,232,128Zm-16,0a87.89,87.89,0,1,0-64,84.69L212.69,152A88.05,88.05,0,0,0,216,128ZM92,120a12,12,0,1,0-12-12A12,12,0,0,0,92,120Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,96Z"/></symbol>
+<symbol id="pc-trash-simple" viewBox="0 0 256 256"><path d="M200,56V208a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V56Z" opacity="0.2"/><path d="M216,48H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM192,208H64V64H192ZM80,24a8,8,0,0,1,8-8h80a8,8,0,0,1,0,16H88A8,8,0,0,1,80,24Z"/></symbol>
+<symbol id="pc-user-focus" viewBox="0 0 256 256"><path d="M160,112a32,32,0,1,1-32-32A32,32,0,0,1,160,112Z" opacity="0.2"/><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></symbol>
+<symbol id="pc-x" viewBox="0 0 256 256"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" opacity="0.2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+</defs></svg>
+<script type="text/plain" id="iconLicense">Phosphor Icons 2.1.1 · Duotone
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</script>
+<script type="text/plain" id="typeLicenses">Parisienne · regular latin
+Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+(astigma@astigmatic.com), with Reserved Font Names "Parisienne"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Anton · regular latin
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Silkscreen · regular latin
+Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+<script type="text/plain" id="license">
+QRCode for JavaScript · Copyright (c) 2009 Kazuhiko Arase
+http://www.d-project.com/
+Source: qrcode-terminal 0.12.0, vendor/QRCode (Node adaptation)
+https://github.com/gtanner/qrcode-terminal
+Packaged for 人生四格 with a local browser and Node wrapper. The QR modules are unchanged.
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+@mediapipe/selfie_segmentation 0.1.1675465747 · Google MediaPipe · Apache-2.0
+https://www.npmjs.com/package/@mediapipe/selfie_segmentation/v/0.1.1675465747
+
+@mediapipe/hands 0.4.1675469240 · Google MediaPipe · Apache-2.0
+https://www.npmjs.com/package/@mediapipe/hands/v/0.4.1675469240
+
+Google MediaPipe Authors. Distributed as losslessly compressed parts. Package files are unmodified once decompressed.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script>
+
+<script src="vision.js"></script>
+<script src="film.js"></script>
+<script src="cards.js"></script>
+<script src="qrcode.js"></script>
+<script src="phone.js"></script>
+<script src="curtains.js"></script>
+<script src="earphones.js"></script>
+<script src="wearables.js"></script>
+<script src="booth.js"></script>
+</body>
+</html>

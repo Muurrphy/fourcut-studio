@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.zip
+node_modules/
+人生四格_手机扫码*.png
